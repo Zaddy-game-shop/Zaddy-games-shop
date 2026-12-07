@@ -1,165 +1,268 @@
 
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zaddy by games shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaddy Games Shop</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#10101c;
-  color:white;
+ margin:0;
+ background:#0c0a16;
+ color:white;
+ font-family:Arial,sans-serif;
 }
 header{
-  padding:22px;
-  text-align:center;
-  background:#19172b;
-  border-bottom:2px solid #a855f7;
+ padding:22px;
+ text-align:center;
+ background:#171127;
+ border-bottom:2px solid #d4af37;
 }
-header h1{color:#d8a5ff;margin:0}
-header p{color:#bbb}
+header h1{
+ color:#f5d778;
+ margin:0;
+ font-size:23px;
+}
+header p{color:#aaa;font-size:12px}
 .hero{
-  text-align:center;
-  padding:35px 15px;
-  background:linear-gradient(140deg,#251447,#10101c);
+ padding:38px 15px;
+ text-align:center;
+ background:linear-gradient(140deg,#251447,#10101c);
+ border-bottom:1px solid #d4af37;
 }
-.hero h2{color:#e5b5ff;font-size:27px}
+.hero h2{
+ color:#f5d778;
+ font-size:27px;
+}
+.hero p{color:#eee}
 .container{
-  max-width:500px;
-  margin:auto;
-  padding:20px;
+ max-width:520px;
+ margin:auto;
+ padding:20px;
+}
+.heading{
+ color:#f5d778;
+ margin:28px 0 15px;
+}
+.card{
+ background:#191529;
+ border:1px solid #3d3450;
+ padding:17px;
+ border-radius:15px;
+}
+label{
+ display:block;
+ margin:13px 0 7px;
+ color:#e9d5ff;
 }
 input{
-  width:100%;
-  padding:14px;
-  margin:8px 0 16px;
-  border:1px solid #7651a5;
-  border-radius:9px;
-  background:#242238;
-  color:white;
+ width:100%;
+ padding:14px;
+ border-radius:9px;
+ border:1px solid #526e91;
+ background:#100e1b;
+ color:white;
+ font-size:15px;
 }
-label{font-weight:bold}
-.packages{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+input:focus{
+ outline:2px solid #36c5f0;
+}
+.namebox{
+ margin-top:15px;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #d4af37;
+ background:#211c2b;
+}
+.namebox strong{color:#f5d778}
+#gameName{color:#fff;margin-top:8px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
 }
 .package{
-  background:#25213a;
-  border:1px solid #7545a5;
-  padding:18px 8px;
-  border-radius:12px;
-  text-align:center;
-  cursor:pointer;
+ border:2px solid #32bde9;
+ background:#1d2435;
+ border-radius:13px;
+ padding:19px 8px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+}
+.package strong{
+ font-size:21px;
+ color:#8ce6ff;
+}
+.package p{
+ font-size:12px;
+ color:#c1cbd8;
 }
 .package.selected{
-  border:2px solid #d58aff;
-  background:#40305c;
+ border:2px solid #f5d778;
+ background:#353047;
+ box-shadow:0 0 12px #32bde955;
 }
-.package h3{margin:5px;color:#e6baff}
-.package p{color:#bbb}
+.summary{
+ background:#201831;
+ padding:16px;
+ border-radius:12px;
+ border:1px solid #32bde9;
+ color:#ddd;
+ line-height:2;
+}
 button{
-  width:100%;
-  padding:15px;
-  margin-top:20px;
-  border:0;
-  border-radius:10px;
-  background:#a855f7;
-  color:white;
-  font-size:17px;
-  font-weight:bold;
+ width:100%;
+ padding:16px;
+ margin-top:17px;
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(90deg,#b8860b,#f5d778);
+ color:#171127;
+ font-weight:bold;
+ font-size:16px;
+}
+.note{
+ color:#aaa;
+ font-size:12px;
+ line-height:1.6;
 }
 footer{
-  text-align:center;
-  padding:25px;
-  color:#aaa;
+ text-align:center;
+ padding:30px;
+ background:#171127;
+ color:#aaa;
+ font-size:12px;
 }
 </style>
 </head>
 <body>
 
 <header>
-<h1>ZADDY BY GAMES SHOP</h1>
-<p>Your Gaming Top Up Store</p>
+<h1>💎 ZADDY BY GAMES SHOP 💎</h1>
+<p>YOUR GAMING TOP UP STORE</p>
 </header>
 
 <section class="hero">
-<h2>MLBB DIAMOND TOP UP</h2>
+<h2>MLBB DIAMONDS TOP UP</h2>
 <p>Welcome to Zaddy Games Shop</p>
 </section>
 
-<div class="container">
+<main class="container">
 
-<h3>Player Information</h3>
+<div class="card">
+<h3 class="heading">👤 PLAYER INFORMATION</h3>
 
-<label>Mobile Legends User ID</label>
-<input id="user" placeholder="Enter User ID">
+<label>Mobile Legends Bang Bang User ID</label>
+<input id="user" type="text"
+placeholder="Enter User ID">
 
-<label>Zone ID</label>
-<input id="zone" placeholder="Enter Zone ID">
+<label>Server ID</label>
+<input id="server" type="text"
+placeholder="Enter Server ID">
 
-<h3>Select Diamond Package</h3>
+<button type="button" onclick="lookup()">
+CHECK GAME NAME
+</button>
 
-<div class="packages">
-<div class="package" onclick="choose(this,'86 Diamonds')">
-<h3>86 💎</h3>
+<div class="namebox">
+<strong>🎮 GAME NAME</strong>
+<div id="gameName">
+Waiting for Player Lookup...
+</div>
+</div>
+</div>
+
+<h3 class="heading">💎 SELECT DIAMONDS PACKAGE 💎</h3>
+
+<div class="grid">
+
+<div class="package"
+onclick="choose(this,'86 Diamonds')">
+<strong>86 💎</strong>
 <p>Diamond Package</p>
 </div>
 
-<div class="package" onclick="choose(this,'172 Diamonds')">
-<h3>172 💎</h3>
+<div class="package"
+onclick="choose(this,'172 Diamonds')">
+<strong>172 💎</strong>
 <p>Diamond Package</p>
 </div>
 
-<div class="package" onclick="choose(this,'257 Diamonds')">
-<h3>257 💎</h3>
+<div class="package"
+onclick="choose(this,'257 Diamonds')">
+<strong>257 💎</strong>
 <p>Diamond Package</p>
 </div>
 
-<div class="package" onclick="choose(this,'Weekly Pass')">
-<h3>Weekly Pass</h3>
+<div class="package"
+onclick="choose(this,'Weekly Pass')">
+<strong>WEEKLY PASS</strong>
 <p>MLBB Pass</p>
 </div>
+
+</div>
+
+<h3 class="heading">🛒 ORDER SUMMARY</h3>
+
+<div class="summary">
+<div>Package: <span id="package">Not selected</span></div>
+<div>User ID: <span id="player">-</span></div>
+<div>Server ID: <span id="serverText">-</span></div>
 </div>
 
 <button onclick="order()">CONTINUE</button>
 
-<p id="result"></p>
+<p class="note">
+Demo Website. Real orders and payments are not active yet.
+</p>
 
-</div>
+</main>
 
 <footer>
-© 2026 Zaddy by games shop
-<p>Thank you for visiting us ❤️</p>
+<h3>💛 ZADDY GAMES SHOP 💛</h3>
+<p>Thank you for supporting our shop.</p>
+<p>© 2026 Zaddy Games Shop</p>
 </footer>
 
 <script>
 let selected="";
 
 function choose(el,name){
-  document.querySelectorAll('.package')
-  .forEach(x=>x.classList.remove('selected'));
-  el.classList.add('selected');
-  selected=name;
+ document.querySelectorAll('.package')
+ .forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ selected=name;
+ document.getElementById('package').textContent=name;
+}
+
+function lookup(){
+ let u=document.getElementById('user').value.trim();
+ let s=document.getElementById('server').value.trim();
+
+ if(!u||!s){
+  alert('Please enter User ID and Server ID');
+  return;
+ }
+
+ document.getElementById('game name').textContent=
+ 'Player lookup service is not connected yet.';
 }
 
 function order(){
-  let user=document.getElementById('user').value;
-  let zone=document.getElementById('zone').value;
+ let u=document.getElementById('user').value.trim();
+ let s=document.getElementById('server').value.trim();
 
-  if(!user || !zone || !selected){
-    alert('Please fill all information!');
-    return;
-  }
+ if(!u||!s||!selected){
+  alert('Please enter your IDs and select a package!');
+  return;
+ }
 
-  document.getElementById('result').innerText=
-  'Demo only: '+selected+
-  ' | User ID: '+user+
-  ' | Zone ID: '+zone+
-  ' | No payment or order has been placed.';
+ document.getElementById('player').textContent=u;
+ document.getElementById('serverText').textContent=s;
+
+ alert('Demo only. No real order or payment has been made.');
 }
 </script>
 
