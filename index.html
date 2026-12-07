@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaddy by games shop</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#10101c;
+  color:white;
+}
+header{
+  padding:22px;
+  text-align:center;
+  background:#19172b;
+  border-bottom:2px solid #a855f7;
+}
+header h1{color:#d8a5ff;margin:0}
+header p{color:#bbb}
+.hero{
+  text-align:center;
+  padding:35px 15px;
+  background:linear-gradient(140deg,#251447,#10101c);
+}
+.hero h2{color:#e5b5ff;font-size:27px}
+.container{
+  max-width:500px;
+  margin:auto;
+  padding:20px;
+}
+input{
+  width:100%;
+  padding:14px;
+  margin:8px 0 16px;
+  border:1px solid #7651a5;
+  border-radius:9px;
+  background:#242238;
+  color:white;
+}
+label{font-weight:bold}
+.packages{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.package{
+  background:#25213a;
+  border:1px solid #7545a5;
+  padding:18px 8px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+}
+.package.selected{
+  border:2px solid #d58aff;
+  background:#40305c;
+}
+.package h3{margin:5px;color:#e6baff}
+.package p{color:#bbb}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:20px;
+  border:0;
+  border-radius:10px;
+  background:#a855f7;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ZADDY BY GAMES SHOP</h1>
+<p>Your Gaming Top Up Store</p>
+</header>
+
+<section class="hero">
+<h2>MLBB DIAMOND TOP UP</h2>
+<p>Welcome to Zaddy Games Shop</p>
+</section>
+
+<div class="container">
+
+<h3>Player Information</h3>
+
+<label>Mobile Legends User ID</label>
+<input id="user" placeholder="Enter User ID">
+
+<label>Zone ID</label>
+<input id="zone" placeholder="Enter Zone ID">
+
+<h3>Select Diamond Package</h3>
+
+<div class="packages">
+<div class="package" onclick="choose(this,'86 Diamonds')">
+<h3>86 💎</h3>
+<p>Diamond Package</p>
+</div>
+
+<div class="package" onclick="choose(this,'172 Diamonds')">
+<h3>172 💎</h3>
+<p>Diamond Package</p>
+</div>
+
+<div class="package" onclick="choose(this,'257 Diamonds')">
+<h3>257 💎</h3>
+<p>Diamond Package</p>
+</div>
+
+<div class="package" onclick="choose(this,'Weekly Pass')">
+<h3>Weekly Pass</h3>
+<p>MLBB Pass</p>
+</div>
+</div>
+
+<button onclick="order()">CONTINUE</button>
+
+<p id="result"></p>
+
+</div>
+
+<footer>
+© 2026 Zaddy by games shop
+<p>Thank you for visiting us ❤️</p>
+</footer>
+
+<script>
+let selected="";
+
+function choose(el,name){
+  document.querySelectorAll('.package')
+  .forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  selected=name;
+}
+
+function order(){
+  let user=document.getElementById('user').value;
+  let zone=document.getElementById('zone').value;
+
+  if(!user || !zone || !selected){
+    alert('Please fill all information!');
+    return;
+  }
+
+  document.getElementById('result').innerText=
+  'Demo only: '+selected+
+  ' | User ID: '+user+
+  ' | Zone ID: '+zone+
+  ' | No payment or order has been placed.';
+}
+</script>
+
+</body>
+</html>
