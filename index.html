@@ -266,5 +266,51 @@ function order(){
 }
 </script>
 
+<!-- ZADDY BANK PAYMENT -->
+<div id="bankPayment" style="display:none;max-width:500px;margin:25px auto;padding:22px;background:#101827;color:white;border-radius:18px;border:1px solid #334155;">
+  <h2 style="text-align:center;color:#60a5fa;">BANK TRANSFER</h2>
+  <p style="text-align:center;">ZADDY BY GAMES SHOP</p>
+
+  <div style="background:#1e293b;padding:18px;border-radius:12px;">
+    <p>Bank Name</p>
+    <h3>Bangkok Bank</h3>
+    <hr>
+    <p>Account Number</p>
+    <h3>2310654187</h3>
+    <hr>
+    <p>Account Holder</p>
+    <h3>MR ZAW HTET AUNG</h3>
+    <button onclick="navigator.clipboard.writeText('2310654187')" style="padding:10px 18px;border:0;border-radius:8px;background:#2563eb;color:white;">Copy Account Number</button>
+  </div>
+
+  <h3>Upload Payment Slip</h3>
+  <input type="file" id="paymentSlip" accept="image/*" style="width:100%;margin:10px 0;color:white;">
+
+  <button onclick="submitBankPayment()" style="width:100%;padding:14px;background:#16a34a;color:white;border:0;border-radius:10px;font-weight:bold;">
+    SUBMIT PAYMENT
+  </button>
+
+  <p id="paymentMessage" style="text-align:center;"></p>
+</div>
+
+<script>
+function showBankPayment(){
+  document.getElementById('bankPayment').style.display='block';
+  document.getElementById('bankPayment').scrollIntoView({behavior:'smooth'});
+}
+
+function submitBankPayment(){
+  const slip=document.getElementById('paymentSlip');
+  const message=document.getElementById('paymentMessage');
+
+  if(!slip.files.length){
+    message.textContent='Please upload your payment slip.';
+    return;
+  }
+
+  message.textContent='Slip selected. Payment is awaiting manual verification.';
+}
+</script>
+
 </body>
 </html>
